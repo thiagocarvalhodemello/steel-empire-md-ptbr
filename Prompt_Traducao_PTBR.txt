@@ -1,0 +1,70 @@
+--------------------------------------------------------------
+DADOS DO JOGO
+--------------------------------------------------------------
+Nome do jogo: Steel Empire (USA).md 
+Console:MegaDrive
+Região/versão (USA):
+Formato do arquivo (.md):
+Emulador teste: C:\Users\ghoti\Downloads\GAMES\Emuladores\MD
+Observações:
+Criar projeto git para deixar pronto para subir para GitHub.
+
+--------------------------------------------------------------
+O QUE FAZER
+--------------------------------------------------------------
+1. Traduzir o jogo INTEIRO para português do Brasil:
+   - diálogos, menus, itens, habilidades, tutoriais, sistema
+     (EBOOT/executável), legendas e mensagens de erro.
+   - texturas com texto (título, menus, botões, telas de
+     vitória/derrota, carregamento), redesenhadas no mesmo
+     estilo do original.
+
+2. Fonte:
+   - acrescentar letras acentuadas e o ç: á à â ã é ê í ó ô õ ú ç
+     (maiúsculas e minúsculas);
+   - usar minúsculas, não deixar tudo em CAIXA ALTA;
+   - largura variável (VWF) ou tabela de larguras, para o texto
+     não ficar com espaço largo entre as letras.
+
+3. Qualidade do texto:
+   - tradução natural, fiel ao sentido e à personalidade de
+     cada personagem; não resumir frases;
+   - se o texto não couber, recalcular ponteiros/expandir
+     espaço em vez de cortar o sentido;
+   - quebra de linha correta (sem palavras cortadas no meio,
+     sem texto saindo da caixa);
+   - manter intactos todos os códigos de controle, variáveis
+     e nomes de arquivos de voz.
+
+4. Nomes próprios (personagens, golpes, lugares):
+   - manter como no original, salvo se eu pedir o contrário.
+
+5. Créditos:
+   - colocar "Traduções: TheNobre" na tela de título.
+
+--------------------------------------------------------------
+ENTREGA
+--------------------------------------------------------------
+- Entregar TUDO PRONTO DE UMA VEZ, sem mandar por partes ou
+  metades e sem pedir confirmação no meio.
+- Formato: patch .xdelta aplicado sobre o arquivo original,
+  testado (aplicar e verificar o resultado).
+- Mandar em .zip; se ficar grande demais, dividir em
+  .zip.001, .zip.002 etc.
+- Incluir no zip:
+    * o patch IPS/BPS/xdelta;
+    * LEIA-ME.txt com o passo a passo para aplicar (IPS/BPS/xdelta UI
+      ou DeltaPatcher), o nome e o CRC32/MD5 do arquivo
+      original esperado;
+    * RELATORIO = README.md com tudo que foi traduzido, a porcentagem
+      final e o que ficou em inglês/japonês, se ficou algo.
+- Guardar os scripts e tabelas de tradução (TSV) no zip
+  também, para eu poder pedir correções depois.
+
+--------------------------------------------------------------
+CORREÇÕES
+--------------------------------------------------------------
+Depois de testar, vou mandar prints e descrição dos problemas.
+Corrigir tudo e entregar uma nova versão completa
+(v2, v3...), sempre no mesmo formato acima.
+==============================================================

@@ -1,0 +1,16 @@
+# ROM binaries (never commit copyrighted ROM files)
+*.md
+!README.md
+*.bin
+*.gen
+*.smd
+
+# Build & inspection artifacts
+build/
+work/
+__pycache__/
+*.pyc
+
+# Release ZIP archives
+*.zip
+*.zip.*

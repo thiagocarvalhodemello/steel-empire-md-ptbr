@@ -1,0 +1,123 @@
+id	section	address	original_en	translation_ptbr	notes
+TITLE_01	Title Screen	0x027786	PUSH START	Aperte Start	Blinking prompt on title screen
+TITLE_02	Title Screen	0x027792	START 	Iniciar	Title menu option 1
+TITLE_03	Title Screen	0x027798	OPTION	Opções	Title menu option 2
+TITLE_04	Title Screen	0x026600	(added)	Traduções: TheNobre	Translation credit on title screen
+INTRO_01_L1	Intro Cutscene 1	0x0A5716	SOMEWHERE, SOMETIME, IN	Em algum lugar, em algum tempo, em	USA Intro Screen 1 Line 1
+INTRO_01_L2	Intro Cutscene 1	0x0A5716	A WORLD ALMOST FAMILIAR,	um mundo quase familiar,	USA Intro Screen 1 Line 2
+INTRO_01_L3	Intro Cutscene 1	0x0A5716	IT IS THE AGE OF STEEL.	vive-se a Era do Aço.	USA Intro Screen 1 Line 3
+INTRO_01_L4	Intro Cutscene 1	0x0A5716	MAMMOTH BATTLESHIPS CRUISE	Colossais couraçados cruzam	USA Intro Screen 1 Line 4
+INTRO_01_L5	Intro Cutscene 1	0x0A5716	THE SKIES; FORTRESSES FLOAT	os céus; fortalezas flutuam	USA Intro Screen 1 Line 5
+INTRO_01_L6	Intro Cutscene 1	0x0A5716	ON AIR; AND MILITARY MIGHT	no ar; e o poderio militar	USA Intro Screen 1 Line 6
+INTRO_01_L7	Intro Cutscene 1	0x0A5716	RULES THE DAY.	domina o mundo.	USA Intro Screen 1 Line 7
+INTRO_02_L1	Intro Cutscene 2	0x0A57F8	THE MOTORHEAD EMPIRE HAS	O Império Motorhead	USA Intro Screen 2 Line 1
+INTRO_02_L2	Intro Cutscene 2	0x0A57F8	CONQUERED AND ENSLAVED	conquistou e escravizou	USA Intro Screen 2 Line 2
+INTRO_02_L3	Intro Cutscene 2	0x0A57F8	VIRTUALLY THE ENTIRE PLANET.	praticamente todo o planeta.	USA Intro Screen 2 Line 3
+INTRO_02_L4	Intro Cutscene 2	0x0A57F8	ONLY ONE HOPE FOR	Resta apenas uma esperança	USA Intro Screen 2 Line 4
+INTRO_02_L5	Intro Cutscene 2	0x0A57F8	FREEDOM REMAINS,	para a liberdade:	USA Intro Screen 2 Line 5
+INTRO_02_L6	Intro Cutscene 2	0x0A57F8	THE REPUBLIC OF SILVERHEAD.	a República de Silverhead.	USA Intro Screen 2 Line 6
+INTRO_03_L1	Intro Cutscene 3	0x0A58BE	THEY ALONE HAVE THE WILL,	Só eles têm a coragem,	USA Intro Screen 3 Line 1
+INTRO_03_L2	Intro Cutscene 3	0x0A58BE	AND THE WEAPONS.	e as armas necessárias.	USA Intro Screen 3 Line 2
+INTRO_04_L1	Intro Cutscene 4	0x0A5920	THEIR STRIKER AIRPLANE	Seu avião Striker e sua	USA Intro Screen 4 Line 1
+INTRO_04_L2	Intro Cutscene 4	0x0A5920	AND ZEPPELIN FLYINGSHIP CAN	nave Zeppelin são capazes de	USA Intro Screen 4 Line 2
+INTRO_04_L3	Intro Cutscene 4	0x0A5920	DEFEAT THE BIGGEST OF	derrotar os maiores colossos	USA Intro Screen 4 Line 3
+INTRO_04_L4	Intro Cutscene 4	0x0A5920	MOTORHEAD'S JUGGERNAUTS.	do Império Motorhead.	USA Intro Screen 4 Line 4
+INTRO_05_L1	Intro Cutscene 5	0x0A59BA	THEIR LIGHTNING BOMBS	Suas bombas relâmpago	USA Intro Screen 5 Line 1
+INTRO_05_L2	Intro Cutscene 5	0x0A59BA	ARE THE KEY TO VICTORY,	são a chave para a vitória,	USA Intro Screen 5 Line 2
+INTRO_05_L3	Intro Cutscene 5	0x0A59BA	FOR THE WAR OF	pois a guerra pelo	USA Intro Screen 5 Line 3
+INTRO_05_L4	Intro Cutscene 5	0x0A59BA	THE STEEL EMPIRE HAS BEGUN.	Steel Empire começou.	USA Intro Screen 5 Line 4
+OPT_01	Options Menu	0x024D0C	OPTIONS	Opções	Options menu header
+OPT_02	Options Menu	0x024D16	DIFFICULTY	Dificuldade	Difficulty row label
+OPT_03	Options Menu	0x024D2B	SHIPS	Naves	Ships row label
+OPT_04	Options Menu	0x024D3B	SOUND TEST	Teste de Som	Sound test row label
+OPT_05	Options Menu	0x024D4C	CONTROL	Controles	Controls row label
+OPT_06	Options Menu	0x024DA0	CONTINUES	Continues	Continues row label
+OPT_07	Options Menu	0x024DB0	EXIT	Sair	Exit menu item
+OPT_08	Options Menu	0x024DB9	ROUND	Fase	Secret Round select item
+OPT_09	Options Menu	0x024E50	EASY  	Fácil	Difficulty value 1
+OPT_10	Options Menu	0x024E57	NORMAL	Normal	Difficulty value 2
+OPT_11	Options Menu	0x024E5E	HARD  	Difícil	Difficulty value 3
+OPT_12	Options Menu	0x024F95	SUPER BOMB	Super Bomba	Control action: Super Bomb
+OPT_13	Options Menu	0x024FA4	LEFT  SHOT	Tiro Esq.	Control action: Left Shot
+OPT_14	Options Menu	0x024FB2	RIGHT SHOT	Tiro Dir.	Control action: Right Shot
+OPT_15	Options Menu	0x0250A7	SHOT      	Tiro	Control action: Shot
+OPT_16	Options Menu	0x0250B5	REVERSE   	Inverter	Control action: Reverse
+VEH_01	Vehicle Select	0x02C618	STRIKER	Striker	Proper aircraft name kept
+VEH_02	Vehicle Select	0x02C650	ZEP-01	ZEP-01	Proper aircraft name kept
+VEH_03	Vehicle Select	0x02C660	TYPE  TO GROUND	Tipo: Solo	Striker type
+VEH_04	Vehicle Select	0x02C686	TYPE  TO AIR	Tipo: Aéreo	Zeppelin type
+VEH_05	Vehicle Select	0x02C6A6	SPEED HI	Velocidade: Alta	Striker speed
+VEH_06	Vehicle Select	0x02C6BC	SPEED LOW	Velocidade: Baixa	Zeppelin speed
+VEH_07	Vehicle Select	0x02C6D6	VITAL	Vitalidade	Aircraft durability label
+VEH_08	Vehicle Select	0x02C6EE	PLEASE SELECT	Selecione sua nave	Vehicle select prompt
+BRIEF_01_P1	Stage 1 Briefing	0x029EE2	the motorhead empire has\nnever failed to conquer\nit's enemies.	O Império Motorhead nunca\nfalhou em conquistar os\nseus inimigos.	Mission 1 Page 1
+BRIEF_01_P2	Stage 1 Briefing	0x029EE2	...until now!\nthe devestating lightning\nbomb is changing history.	...Até agora!\nA devastadora bomba relâmpago\nestá mudando a história.	Mission 1 Page 2
+BRIEF_01_P3	Stage 1 Briefing	0x029EE2	a command communique just in\nstates that our leading mine\ncity, rahl, is under attack.	Um comunicado urgente informa\nque nossa principal cidade\nmineradora, Rahl, está sob ataque.	Mission 1 Page 3
+BRIEF_01_P4	Stage 1 Briefing	0x029EE2	report there, at once! take\na striker or zeppelin and\nretake rahl!	Vá para lá imediatamente! Pegue\num Striker ou um Zeppelin e\nretome a cidade de Rahl!	Mission 1 Page 4
+BRIEF_02_P1	Stage 2 Briefing	0x02A016	communique in: enemy\nforces secreted in massive\ncaverns at liedengel	Comunicado recebido: forças\ninimigas se escondem nas imensas\ncavernas de Liedengel.	Mission 2 Page 1
+BRIEF_02_P2	Stage 2 Briefing	0x02A016	exercise caution, low\nlight levels camoflage\nenemy craft.	Tenha cautela: a baixa\niluminação camufla as\naeronaves inimigas.	Mission 2 Page 2
+BRIEF_02_P3	Stage 2 Briefing	0x02A016	also watch for rockfalls\nand potentially explosive\ngasses.	Cuidado também com desabamentos\nde rochas e gases altamente\nexplosivos.	Mission 2 Page 3
+BRIEF_03_P1	Stage 3 Briefing	0x02A0E4	alert! motorhead's floating\nfortress has entered sky\ndistrict zektor.	Alerta! A fortaleza flutuante\nde Motorhead invadiu o distrito\naéreo de Zektor.	Mission 3 Page 1
+BRIEF_03_P2	Stage 3 Briefing	0x02A0E4	destroy it before it comes\nwithin striking range of\nour main defenses.	Destrua-a antes que ela entre\nno alcance de ataque de nossas\ndefesas principais.	Mission 3 Page 2
+BRIEF_04_P1	Stage 4 Briefing	0x02A180	republican forces are\nadvancing on damd city\n...capital of motorhead.	As forças da República avançam\nsobre Damd City, a capital do\nImpério Motorhead.	Mission 4 Page 1
+BRIEF_04_P2	Stage 4 Briefing	0x02A180	only gardandi beach stands\nbetween the capital and us.	Apenas a praia de Gardandi\nfica entre nós e a capital\ninimiga.	Mission 4 Page 2
+BRIEF_04_P3	Stage 4 Briefing	0x02A180	storm the beach\nimmediately.	Invada a praia\nimediatamente!	Mission 4 Page 3
+BRIEF_05_P1	Stage 5 Briefing	0x02A22A	at last... the attack on\ndamd city and the victory\nof the republic.	Enfim... o ataque a Damd City\ne a vitória definitiva da\nRepública!	Mission 5 Page 1
+BRIEF_05_P2	Stage 5 Briefing	0x02A22A	destroy the enemy and\nfind motorhead's evil\ndictator, general styron.	Destrua o inimigo e encontre\no tirano maligno de Motorhead,\no General Styron.	Mission 5 Page 2
+BRIEF_05_P3	Stage 5 Briefing	0x02A22A	he must pay for his crimes!\ndo not let him escape...\nno matter where he goes!	Ele pagará pelos seus crimes!\nNão o deixe escapar...\nnão importa para onde ele vá!	Mission 5 Page 3
+GFX_PAUSE	In-Game Graphic	0x020BCE	PAUSE	PAUSA	6-tile pause graphic
+GFX_WARN	In-Game Graphic	0x07FCB8	WARNIG!	ALERTA!	HUD warning indicator graphic
+CONT_01	Continue Screen	0x06C0C6	CONTINUE	CONTINUAR	Big stencil banner
+CONT_02	Continue Screen	0x06C0C6	YES	SIM	Continue button 1
+CONT_03	Continue Screen	0x06C0C6	NO	NÃO	Continue button 2
+CONT_04	Continue Screen	0x06C0C6	CREDIT	CRÉDITOS	Credits counter label
+GAMEOVER_01	Game Over Screen	0x06D1C6	GAME OVER	FIM DE JOGO	Big stencil banner
+STGCLR_01	Stage Clear	0x02BD3C	STAGE   CLEAR!	FASE   VENCIDA!	Big stencil stage clear banner (digit inserted in gap)
+STGCLR_02	Stage Clear	0x02BDB0	COMPLETE!	COMPLETO!	Big stencil all-clear banner
+STGCLR_03	Stage Clear	0x02BF08	STAGE CLEAR BONUS	Bônus de Fase Concluída	Bonus line 1
+STGCLR_04	Stage Clear	0x02BF2C	CLEAR LEVEL BONUS	Bônus de Nível	Bonus line 2
+STGCLR_05	Stage Clear	0x02BF50	LIFE BONUS	Bônus de Vida	Bonus line 3
+STGCLR_06	Stage Clear	0x02BF66	NO DEAD BONUS	Bônus Sem Mortes	Bonus line 4
+STGCLR_07	Stage Clear	0x02BF82	NO DAMAGE BONUS	Bônus Sem Dano	Bonus line 5
+STGCLR_08	Stage Clear	0x02BFA2	NO SUPER BOMB BONUS	Bônus Sem Super Bomba	Bonus line 6
+STGCLR_09	Stage Clear	0x02BFCA	YOUR SCORE	Sua Pontuação	Score header
+STGCLR_10	Stage Clear	0x02BFDE	STAGE	Fase	Stage label
+STGCLR_11	Stage Clear	0x02BFEA	TOTAL BONUS	Bônus Total	Total bonus label
+REC_01	Best Players	0x0535BA	BEST PLAYERS	MELHORES JOGADORES	High score table banner
+REC_02	Best Players	0x0535BA	SCORE	PONTOS	High score col 1
+REC_03	Best Players	0x0535BA	LV	NV	High score col 2
+REC_04	Best Players	0x0535BA	STAGE	FASE	High score col 3
+REC_05	Best Players	0x0535BA	1ST	1º	Rank 1
+REC_06	Best Players	0x0535BA	2ND	2º	Rank 2
+REC_07	Best Players	0x0535BA	3RD	3º	Rank 3
+REC_08	Best Players	0x0535BA	4TH	4º	Rank 4
+REC_09	Your Record	0x0258D6	ENTRY	REGISTRO	Name entry label
+REC_10	Your Record	0x02591C	Y O U R  R E C O R D	Seu Recorde	Results header
+REC_11	Your Record	0x025948	SCORE	Pontuação	Results score label
+REC_12	Your Record	0x025958	CLEAR LEVEL	Fase Alcançada	Results stage label
+REC_13	Your Record	0x025974	RANKING	Classificação	Results ranking label
+REC_14	Your Record	0x025988	DEAD STOK	Naves Perdidas	Results deaths label
+REC_15	Your Record	0x0259A0	DIFFICULTY	Dificuldade	Results difficulty label
+CRED_01	Ending Credits 1	0x0A4FDC	DIRECTOR	Diretor	Credit role (N. YAMAGUCHI)
+CRED_02	Ending Credits 1	0x0A4FDC	CO-DIRECTOR	Codiretor	Credit role (Y. SATAKE)
+CRED_03	Ending Credits 1	0x0A4FDC	PRODUCER	Produtor	Credit role (A. TOMONAGA)
+CRED_04	Ending Credits 2	0x0A5058	EXECUTIVE PRODUCER	Produtor Executivo	Credit role (J. KURIYAMA)
+CRED_05	Ending Credits 2	0x0A5058	SCREENPLAY	Roteiro	Credit role (K. ASAI)
+CRED_06	Ending Credits 2	0x0A5058	MUSIC	Música	Credit role (CUBE CO.,LTD.)
+CRED_07	Ending Credits 3	0x0A50EE	MUSIC COMPOSER	Composição Musical	Credit role (I. MIZOGUCHI, Y. KUBOTERA, N. IWADARE)
+CRED_08	Ending Credits 3	0x0A50EE	SPECIAL SOUND EFFECTES	Efeitos Sonoros Especiais	Credit role (M. HIKICHI)
+CRED_09	Ending Credits 4	0x0A51B2	RE-RECORDING ENGINEER	Engenheiro de Mixagem	Credit role (DOUGEN.SIBUYA)
+CRED_10	Ending Credits 4	0x0A51B2	PRODUCTION SUPERVISOR	Supervisor de Produção	Credit role (A. TOMONAGA)
+CRED_11	Ending Credits 4	0x0A51B2	OPERATING CAMERAMEN	Operadores de Câmera	Credit role (Y. HIRASAWA, T. SUZUKI)
+CRED_12	Ending Credits 4	0x0A51B2	LOCATION DIRECTOR / OF PHOTOGRAPHY	Diretor de Fotografia / em Locação	Credit role (K. ENDOH)
+CRED_13	Ending Credits 5	0x0A52A0	CONCEPTUAL ARTIST	Artista Conceitual	Credit role (KEMONO I.)
+CRED_14	Ending Credits 5	0x0A52A0	ART DIRECTOR	Diretor de Arte	Credit role (S. HATSUYA)
+CRED_15	Ending Credits 5	0x0A52A0	SET DIRECTOR	Diretor de Cenários	Credit role (K. NISHI)
+CRED_16	Ending Credits 6	0x0A534C	MATTEPAINTING SUPERVISOR	Supervisor de Pintura Fosca	Credit role (V. BESTIE)
+CRED_17	Ending Credits 6	0x0A534C	MODELSHOP SUPERVISOR	Supervisor de Maquetes	Credit role (S. RIOT. H)
+CRED_18	Ending Credits 6	0x0A534C	CONSTRUCTION MANAGER	Gerente de Construção	Credit role (M. YOROZUYA)
+CRED_19	Ending Credits 6	0x0A534C	HEAD EFFECTS ANIMATION	Chefe de Efeitos de Animação	Credit role (N. YAMAGUCHI)
+CRED_20	Ending Credits 7	0x0A5416	STEADICAM(R)PLATE PHOTOGRAPHY	Fotografia Steadicam(R)	Credit role (K. SUGANUMA, N. NAKANE, A. TOMONAGA)
+CRED_21	Ending Credits 7	0x0A5416	TRANSLATION ASSIST	Assistência de Tradução	Credit role (SARAH. Y)
+CRED_22	Ending Credits 7	0x0A5416	(added)	Tradução PT-BR: TheNobre	Added PT-BR translation credit in staff roll
+CRED_23	Ending Credits 8	0x0A54E2	SPECTRAL RECORDING / IN SELECTED THEATRES	Gravação Espectral / Nos Melhores Cinemas	Ending cinema badge

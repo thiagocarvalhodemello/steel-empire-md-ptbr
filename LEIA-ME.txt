@@ -1,0 +1,75 @@
+====================================================================
+  STEEL EMPIRE (Mega Drive / Genesis) - TRADUÇÃO PT-BR (v1.0)
+  Traduções: TheNobre
+====================================================================
+
+1. ROM ORIGINAL NECESSÁRIA
+--------------------------------------------------------------------
+Antes de aplicar o patch, verifique se você possui exatamente a ROM
+original americana (USA) sem cabeçalho extra:
+
+  Arquivo esperado : Steel Empire (USA).md
+  Tamanho          : 1.048.576 bytes (1 MB)
+  CRC32            : D0E7A0B6
+  MD5              : 9105A05E3E2E0AE261789FDAFCA676A2
+  SHA-1            : 45C0B9D85B4A8053C3F3432828626DAE47022634
+
+Após aplicar o patch, a ROM traduzida terá:
+  Tamanho          : 2.097.152 bytes (2 MB - ROM expandida)
+  Checksum MD      : D56E (corrigido automaticamente)
+  CRC32            : 17F11442
+  SHA-256          : 1793291660CB021220211427CDF9228A24E96669F287C2874C7F192A4075F9AA
+
+
+2. COMO APLICAR O PATCH
+--------------------------------------------------------------------
+Este pacote inclui o patch nos três formatos mais populares
+(.xdelta, .bps e .ips). Escolha apenas UM deles:
+
+--- OPÇÃO A: Patch .xdelta (Recomendado - DeltaPatcher / xdelta UI) ---
+  1. Baixe e abra o DeltaPatcher (https://github.com/marco-calautti/DeltaPatcher)
+     ou o xdelta UI.
+  2. Em "Original file", selecione a ROM: Steel Empire (USA).md
+  3. Em "XDelta patch", selecione: Steel_Empire_PTBR_v1.xdelta
+  4. Clique em "Apply patch".
+  5. Ou via linha de comando (xdelta3):
+       xdelta3 -d -s "Steel Empire (USA).md" Steel_Empire_PTBR_v1.xdelta "Steel Empire (PT-BR).md"
+
+--- OPÇÃO B: Patch .bps (Floating IPS / Flips) ---
+  1. Baixe e abra o Flips (Floating IPS).
+  2. Clique em "Apply Patch".
+  3. Selecione o arquivo: Steel_Empire_PTBR_v1.bps
+  4. Selecione a ROM original: Steel Empire (USA).md
+  5. Salve como: Steel Empire (PT-BR).md
+
+--- OPÇÃO C: Patch .ips (Lunar IPS ou Flips) ---
+  1. Abra o Lunar IPS ou o Flips.
+  2. Selecione "Apply IPS Patch".
+  3. Escolha o arquivo: Steel_Empire_PTBR_v1.ips
+  4. Escolha a ROM original: Steel Empire (USA).md
+     (Faça uma cópia de segurança antes, pois o Lunar IPS sobrescreve o arquivo.)
+
+--- OPÇÃO D: Soft-patching no Emulador (Kega Fusion / RetroArch) ---
+  Renomeie o arquivo .ips ou .bps com o mesmo nome da ROM na mesma pasta
+  (ex.: "Steel Empire (USA).bps") ou aplique o patch definitivamente
+  usando uma das opções acima.
+
+
+3. CONTEÚDO DESTE PACOTE
+--------------------------------------------------------------------
+  - Steel_Empire_PTBR_v1.xdelta  : Patch formato xdelta3 (testado)
+  - Steel_Empire_PTBR_v1.bps     : Patch formato BPS v1 (testado)
+  - Steel_Empire_PTBR_v1.ips     : Patch formato IPS (testado)
+  - LEIA-ME.txt                  : Este guia de aplicação
+  - README.md                    : Relatório completo da tradução
+  - tables/translation_ptbr.tsv  : Tabela completa de textos (TSV)
+  - scripts/                     : Scripts Python de compilação, VWF e patch
+
+
+4. TESTE E CORREÇÕES
+--------------------------------------------------------------------
+Testado quanto à integridade de código 68000, descompressão de gráficos/mapas,
+alinhamento VWF, checksum do Mega Drive e aplicação binária exata dos 3 patches.
+Em caso de ajustes ou revisões (v2, v3...), basta editar
+tables/translation_ptbr.tsv e recompilar com python scripts/build.py.
+====================================================================
