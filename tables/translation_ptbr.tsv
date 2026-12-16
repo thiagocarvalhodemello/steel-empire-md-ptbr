@@ -121,3 +121,14 @@ CRED_20	Ending Credits 7	0x0A5416	STEADICAM(R)PLATE PHOTOGRAPHY	Fotografia Stead
 CRED_21	Ending Credits 7	0x0A5416	TRANSLATION ASSIST	Assistência de Tradução	Credit role (SARAH. Y)
 CRED_22	Ending Credits 7	0x0A5416	(added)	Tradução PT-BR: TheNobre	Added PT-BR translation credit in staff roll
 CRED_23	Ending Credits 8	0x0A54E2	SPECTRAL RECORDING / IN SELECTED THEATRES	Gravação Espectral / Nos Melhores Cinemas	Ending cinema badge
+COPY_01	Copyright Screen	0x02713C	"""Steel Empire"""	"""Steel Empire"""	Boot copyright line 1
+COPY_02	Copyright Screen	0x02713C	©1992 Acclaim Entertainment,Inc.	©1992 Acclaim Entertainment, Inc.	Boot copyright line 2
+COPY_03	Copyright Screen	0x02713C	All Rights Reserved	Todos os Direitos Reservados	Boot copyright line 3
+COPY_04	Copyright Screen	0x02713C	Programmed by HOT-B Co.,Ltd.	Programado por HOT-B Co., Ltd.	Boot copyright line 4
+COPY_05	Copyright Screen	0x02713C	Licensed by Sega Enterprises Ltd	Licenciado por Sega Enterprises Ltd	Boot copyright line 5
+COPY_06	Copyright Screen	0x02713C	©1992 Flying Edge,Inc.	©1992 Flying Edge, Inc.	Boot copyright line 6
+COPY_07	Copyright Screen	0x02713C	is a division of	é uma divisão da	Boot copyright line 7
+COPY_08	Copyright Screen	0x02713C	Acclaim Entertainment,Inc.	Acclaim Entertainment, Inc.	Boot copyright line 8
+STGSTART_01	Stage Start	0x06B69E	STAGE	FASE	Stage start 16x16 stencil prefix
+STGSTART_02	Stage Start	0x06B69E	START	INÍCIO	Stage start 16x16 stencil suffix
+STGSTART_03	Stage Start	0x06B69E	GOOD LUCK !	BOA SORTE !	Stage start 16x16 stencil subtitle

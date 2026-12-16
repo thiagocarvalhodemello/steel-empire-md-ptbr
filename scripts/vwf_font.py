@@ -1120,6 +1120,16 @@ RAW_GLYPHS = {
         ".###.",
         ".....",
     ],
+    '©': [
+        ".#####.",
+        "#.....#",
+        "#..##.#",
+        "#.#...#",
+        "#..##.#",
+        "#.....#",
+        ".#####.",
+        ".......",
+    ],
 }
 
 
@@ -1227,9 +1237,10 @@ def render_stencil_16x16(
     char_scale_x: int = 2,
     char_scale_y: int = 2,
     stencil_cut: bool = True,
+    colors: tuple[int, int, int, int] = (15, 14, 11, 12),
 ) -> tuple[bytes, int]:
-    """Render bold 16px-tall metallic stencil banner matching 0x0991EC / 0x06C8C6 style!
-    Colors: 15 (top highlight), 14 (upper-mid), 11 (lower-mid), 12 (bottom), 0 (bg).
+    """Render bold 16px-tall metallic stencil banner matching 0x0991EC / 0x06C8C6 / 0x08C8C0 style!
+    Colors: (top_hi, upper_mid, lower_mid, bottom) on bg 0.
     Returns (raw_4bpp_tiles_row_major_2_rows_x_width_tiles, total_tiles)."""
     px_w = width_tiles * 8
     px_h = 16
@@ -1266,15 +1277,15 @@ def render_stencil_16x16(
                             yy = sy * char_scale_y + dy
                             if yy >= px_h:
                                 continue
-                            # Metallic vertical gradient matching Steel Empire stencil (15, 14, 11, 12)
+                            # Metallic vertical gradient matching Steel Empire stencil
                             if yy <= 3:
-                                col = 15
+                                col = colors[0]
                             elif yy <= 6:
-                                col = 14
+                                col = colors[1]
                             elif yy <= 10:
-                                col = 11
+                                col = colors[2]
                             else:
-                                col = 12
+                                col = colors[3]
                             for dx in range(char_scale_x):
                                 xx = pen_x + sx * char_scale_x + dx
                                 if 0 <= xx < px_w:

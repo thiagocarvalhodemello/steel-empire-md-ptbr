@@ -1,4 +1,4 @@
-# Steel Empire (USA) — Tradução para Português do Brasil (PT-BR) v1.0
+# Steel Empire (USA) — Tradução para Português do Brasil (PT-BR) v2.0
 
 Projeto completo de tradução e ROM hacking de **Steel Empire** (*Sega Mega Drive / Genesis*, 1992 — Hot-B / Flying Edge) para **Português do Brasil**, com fonte proporcional (**VWF**), suporte completo a letras minúsculas e acentuação PT-BR, gráficos redesenhados e build 100% reproduzível.
 
@@ -10,17 +10,19 @@ Projeto completo de tradução e ROM hacking de **Steel Empire** (*Sega Mega Dri
 
 - **Progresso geral traduzido:** **100%** dos textos jogáveis e gráficos de interface em inglês traduzidos para PT-BR.
 - **ROM Base:** `Steel Empire (USA).md` (1 MB — CRC32 `D0E7A0B6` / MD5 `9105A05E3E2E0AE261789FDAFCA676A2`).
-- **ROM Gerada:** `Steel Empire (PT-BR).md` (2 MB expandida `0x200000`, checksum Mega Drive `0xD56E` corrigido, CRC32 `17F11442`).
+- **ROM Gerada:** `Steel Empire (PT-BR).md` (2 MB expandida `0x200000`, checksum Mega Drive `0xE89D` corrigido, CRC32 `80CE6960`).
 
 ### O que foi traduzido
 
 | Área / Tela | Detalhes | Tipo | Status |
 |---|---|---|---|
-| **Tela de Título** | `Aperte Start`, `Iniciar`, `Opções` + crédito persistente `Traduções: TheNobre` | VWF 4bpp + Hook 68000 | 100% |
+| **Tela de Licença / Copyright** | `"Steel Empire"`, `©1992 Acclaim Entertainment, Inc.`, `Todos os Direitos Reservados`, `Programado por HOT-B Co., Ltd.`, `Licenciado por Sega Enterprises Ltd`, `©1992 Flying Edge, Inc.`, `é uma divisão da`, `Acclaim Entertainment, Inc.` | VWF 4bpp (`0x0390+`) + Hook `$26BA8` | 100% |
+| **Tela de Título** | `Aperte Start`, `Iniciar`, `Opções` (sprites `$2649E`/`$264AA`) + crédito persistente `Traduções: TheNobre` (linha 26, abaixo de Flying Edge) | VWF 4bpp + Sprites + Hook `$267A2` | 100% |
 | **Introdução (5 telas)** | História completa da Era do Aço, Império Motorhead, República de Silverhead, Striker, Zeppelin e bombas relâmpago | VWF metálico + RLE (`$C850`) + Hook 68000 | 100% |
 | **Menu de Opções** | `Opções`, `Dificuldade` (`Fácil`, `Normal`, `Difícil`), `Naves`, `Continues`, `Controles` (todos os 12 perfis: `Super Bomba`, `Tiro Esq.`, `Tiro Dir.`, `Tiro`, `Inverter`), `Teste de Som`, `Sair`, `Fase` | VWF metálico + Hook `$24A9A` | 100% |
 | **Briefings das Missões (5 fases)** | Todos os diálogos e comunicados pré-fase com acentuação completa, minúsculas e quebra de linha natural | **Motor VWF 68000 em tempo real** (`$293EE`) | 100% |
 | **Seleção de Aeronave** | `Tipo: Solo`, `Tipo: Aéreo`, `Velocidade: Alta`, `Velocidade: Baixa`, `Vitalidade`, `Selecione sua nave` (nomes próprios `Striker` e `ZEP-01` mantidos) | VWF 4bpp + Hook `$2C49A` | 100% |
+| **Início de Fase (Fases 1–7)** | `FASE 1 INÍCIO` (dígito dinâmico 1–7 preservado) / `BOA SORTE !` no mesmo estêncil verde 16x16 da paleta original | Stencil 16x16 verde + DMA (`$182B6`) + Tilemap (`$18290`) | 100% |
 | **Gráficos em Jogo (HUD / Overlay)** | `PAUSE` redesenhado para **`PAUSA`**; `WARNIG!` (erro original) redesenhado para **`ALERTA!`** no mesmo estilo pixel art | Gráficos 4bpp redesenhados (`$2522`) | 100% |
 | **Tela de Conclusão de Fase / Bônus** | `FASE VENCIDA!`, `COMPLETO!`, `Sua Pontuação`, `Fase`, `Bônus Total` e todos os 6 tipos de bônus (`Bônus de Fase Concluída`, `Bônus de Nível`, `Bônus de Vida`, `Bônus Sem Mortes`, `Bônus Sem Dano`, `Bônus Sem Super Bomba`) | Stencil 16x16 + VWF metálico + Hook `$2BC6C` | 100% |
 | **Melhores Jogadores (Recordes)** | `MELHORES JOGADORES`, `PONTOS`, `NV`, `FASE`, `1º`, `2º`, `3º`, `4º` | Stencil 16x16 + VWF + RLE (`$535BA`) | 100% |
@@ -61,10 +63,16 @@ Projeto completo de tradução e ROM hacking de **Steel Empire** (*Sega Mega Dri
 │   ├── se_codec.py              # Codec nativo de tiles ($2522) e tilemaps ($CA5E)
 │   └── vwf_font.py              # Fonte proporcional VWF PT-BR + estêncil 16x16
 └── release/
-    ├── Steel_Empire_PTBR_v1.xdelta
-    ├── Steel_Empire_PTBR_v1.bps
-    └── Steel_Empire_PTBR_v1.ips
+    ├── Steel_Empire_PTBR_v2.xdelta
+    ├── Steel_Empire_PTBR_v2.bps
+    └── Steel_Empire_PTBR_v2.ips
 ```
+
+## Novidades da v2.0 (Ajustes)
+
+- **Tela de Título:** Corrigido o menu de sprites `START` / `OPTION` (`$02649E` / `$0264AA`) para **`Iniciar`** / **`Opções`** em VWF e corrigido o gancho do crédito **`Traduções: TheNobre`** (`$0267A2`, exibido persistentemente na linha 26 abaixo do logo Flying Edge em ambos os fluxos de entrada da tela de título).
+- **Início de Fase (`STAGE X START / GOOD LUCK !`):** Traduzido para **`FASE X INÍCIO`** / **`BOA SORTE !`** em estêncil verde 16x16 idêntico à paleta original, preservando os dígitos dinâmicos de todas as 7 fases (`$017FB4` ajustado para `$00FF1864`).
+- **Tela de Licença / Copyright (`$026BA8`):** Textos em inglês traduzidos para PT-BR em VWF (`Todos os Direitos Reservados`, `Programado por HOT-B Co., Ltd.`, `Licenciado por Sega Enterprises Ltd`, `é uma divisão da`), com glifo `©` adicionado à fonte VWF.
 
 ## Como Recompilar (para futuras revisões v2, v3...)
 

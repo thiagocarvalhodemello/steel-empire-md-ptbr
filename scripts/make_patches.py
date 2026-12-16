@@ -12,7 +12,7 @@ ORIG_ROM = 'Steel Empire (USA).md'
 PATCHED_ROM = 'build/Steel Empire (PT-BR).md'
 RELEASE_DIR = 'release'
 WORK_DIR = 'work'
-BASE_NAME = 'Steel_Empire_PTBR_v1'
+BASE_NAME = 'Steel_Empire_PTBR_v2'
 
 
 def sha256_bytes(b: bytes) -> str:

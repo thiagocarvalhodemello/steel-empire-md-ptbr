@@ -483,21 +483,22 @@ def emit_all_hooks(
     a.rts()
 
     # =========================================================================
-    # 6. Title Screen Logo + Persistent Credit ("Traduções: TheNobre")
-    #    Replaces $02660E (bsr.w $2aab6; rts)
+    # 6. Title Screen Persistent Credit ("Traduções: TheNobre")
+    #    Replaces $0267A2 (bsr.w $2aa58; rts = 6 bytes, called in BOTH title paths!)
+    #    Draws at X=8, Y=26 (below FLYING EDGE rows 21..24, safe from $025B18 clear!)
     # =========================================================================
-    a.label('hook_title_logo_credit')
-    a.jsr_abs(0x02AAB6)                   # draw THE STEEL EMPIRE logo
-    # Draw "Traduções: TheNobre" centered at x=8, y=24 (16 VWF tiles at 0x520..0x52F)
-    a.move_w_imm_dn(8, 0)                 # X = 8
-    a.move_w_imm_dn(24, 1)                # Y = 24
+    a.label('hook_title_credit')
+    a.jsr_abs(0x02AA58)                   # draw SEGA emblem (original $0267A2 call)
+    a.move_w_imm_dn(8, 0)                 # X = 8 (centered for 16 tiles on 32-col screen)
+    a.move_w_imm_dn(26, 1)                # Y = 26 (black bar below FLYING EDGE)
     a.move_w_imm_dn(0xE500 + addrs['title_cred_off'], 2)
     a.move_w_imm_dn(addrs['title_cred_len'], 7)
     a.bsr_w('write_nt_run')
     a.rts()
 
     # =========================================================================
-    # 7. Title Screen "Aperte Start" / Blink Eraser / "Iniciar" & "Opções"
+    # 7. Title Screen "Aperte Start" & Blink Eraser
+    #    (START/OPTION sprites are patched directly in-place at $02649E/$0264AA)
     # =========================================================================
     a.label('hook_title_push_start')
     a.move_w_imm_dn(10, 0)                # X = 10
@@ -525,22 +526,18 @@ def emit_all_hooks(
     a.pop_l(['d0', 'd1', 'd2', 'd7'])
     a.rts()
 
-    a.label('hook_title_start_option')
-    # Erase "Aperte Start" first so wider string doesn't leave stray edges!
-    a.bsr_w('hook_title_erase_push')
-    # Draw "Iniciar" at X=13, Y=18
-    a.move_w_imm_dn(13, 0)
-    a.move_w_imm_dn(18, 1)
-    a.move_w_imm_dn(0xE500 + addrs['title_start_off'], 2)
-    a.move_w_imm_dn(addrs['title_start_len'], 7)
-    a.bsr_w('write_nt_run')
-    # Draw "Opções" at X=13, Y=19
-    a.move_w_imm_dn(13, 0)
-    a.move_w_imm_dn(19, 1)
-    a.move_w_imm_dn(0xE500 + addrs['title_opt_off'], 2)
-    a.move_w_imm_dn(addrs['title_opt_len'], 7)
-    a.bsr_w('write_nt_run')
-    a.rts()
+    # =========================================================================
+    # 7b. Boot Copyright Screen Hook (replaces lea.l $2713c.l, a0 at $026BA8)
+    #     Uploads VWF copyright tiles to free VRAM 0x0390..0x03FF (<= 112 tiles),
+    #     points a0 to PT-BR copyright records, and resumes $026BAE loop!
+    # =========================================================================
+    a.label('hook_copyright_screen')
+    a.lea_abs(addrs['copy_tiles'], 0)
+    a.move_w_imm_dn(0x0390, 0)
+    a.move_w_imm_dn(addrs['copy_tiles_cnt'], 7)
+    a.bsr_w('vram_copy_cpu')
+    a.lea_abs(addrs['copy_records'], 0)
+    a.jmp_abs(0x026BAE)
 
     # =========================================================================
     # 8. USA Intro Cutscene Screen Loader Hook (replaces $027CC0)

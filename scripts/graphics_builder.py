@@ -5,7 +5,7 @@ and RLE/raw tilemaps for Steel Empire (USA) -> PT-BR.
 import csv
 import struct
 from se_codec import decompress_tiles, compress_tiles, decompress_tilemap, compress_tilemap
-from vwf_font import render_vwf_strip, render_stencil_16x16, get_glyph_1bpp, RAW_GLYPHS
+from vwf_font import render_vwf_strip, render_stencil_16x16, get_glyph_1bpp, RAW_GLYPHS, measure_text
 
 
 def load_tsv(path: str = 'tables/translation_ptbr.tsv') -> dict[str, dict[str, str]]:
@@ -227,11 +227,121 @@ def build_title_vwf(tsv: dict) -> tuple[bytes, dict[str, int]]:
         meta[f'{key}_len'] = ntiles
 
     add('title_push', tsv['TITLE_01']['translation_ptbr'], 12, 'center')
-    add('title_start', tsv['TITLE_02']['translation_ptbr'], 8, 'left')
-    add('title_opt', tsv['TITLE_03']['translation_ptbr'], 8, 'left')
+    add('title_start', tsv['TITLE_02']['translation_ptbr'], 5, 'left')
+    add('title_opt', tsv['TITLE_03']['translation_ptbr'], 6, 'left')
     add('title_cred', tsv['TITLE_04']['translation_ptbr'], 16, 'center')
     meta['title_tiles_cnt'] = len(buf) // 32
+    assert meta['title_tiles_cnt'] <= 64, f"Title VRAM overflow (>64 tiles before HScroll 0x540): {meta['title_tiles_cnt']}"
     return bytes(buf), meta
+
+
+# =============================================================================
+# 3b. Copyright Boot Screen (VRAM 0x390..0x3FF, max 112 tiles, flat fg=15)
+# =============================================================================
+def build_copyright_screen(tsv: dict) -> tuple[bytes, bytes]:
+    """Build flat VWF 4bpp tiles (VRAM 0x390+) and $026BA8 record stream for the 8-line
+    copyright/license screen. Shares the 'Acclaim Entertainment, Inc.' strip between
+    COPY_02 and COPY_08 so total tiles stay safely <= 112 (0x0390..0x03FF)."""
+    vram_base = 0x0390
+    tile_buf = bytearray()
+
+    def alloc_strip(text: str, align: str = 'center') -> tuple[int, int]:
+        ntiles = max(1, (measure_text(text) + 7) // 8)
+        off = len(tile_buf) // 32
+        tile_buf.extend(render_vwf_strip(text, ntiles, style='flat', align=align, bg=0, fg=15))
+        return off, ntiles
+
+    # Pre-allocate shared 'Acclaim Entertainment, Inc.' strip (align='left' so COPY_02 joins seamlessly)
+    acclaim_text = tsv['COPY_08']['translation_ptbr']
+    acclaim_off, acclaim_cnt = alloc_strip(acclaim_text, align='left')
+
+    records = bytearray()
+
+    def emit_line(y: int, tile_offsets: list[int]):
+        cnt = len(tile_offsets)
+        x = max(0, (32 - cnt) // 2)
+        records.extend(struct.pack('>HHH', x, y, cnt))
+        for t_off in tile_offsets:
+            # $026BDE executes: addq.w #2, d0; ori.w #$8000, d0 -> produces 0xE390 + t_off (Pal 3, Pri 1)
+            records.extend(struct.pack('>H', (0x6000 + vram_base + t_off - 2) & 0xFFFF))
+
+    for idx in range(1, 9):
+        y = 7 + idx  # original rows y = 8..15
+        text = tsv[f'COPY_{idx:02d}']['translation_ptbr']
+        if idx == 8:
+            emit_line(y, [acclaim_off + i for i in range(acclaim_cnt)])
+        elif idx == 2 and text.endswith(acclaim_text):
+            prefix = text[: -len(acclaim_text)]
+            pref_off, pref_cnt = alloc_strip(prefix, align='right')
+            emit_line(
+                y,
+                [pref_off + i for i in range(pref_cnt)]
+                + [acclaim_off + i for i in range(acclaim_cnt)],
+            )
+        else:
+            off, cnt = alloc_strip(text, align='center')
+            emit_line(y, [off + i for i in range(cnt)])
+
+    records.extend(struct.pack('>H', 0xFFFF))
+    total_tiles = len(tile_buf) // 32
+    assert total_tiles <= 112, f"Copyright screen exceeded 112-tile budget (0x390..0x3FF): {total_tiles}"
+    return bytes(tile_buf), bytes(records)
+
+
+# =============================================================================
+# 3c. Stage Start Overlay ("FASE X INÍCIO / BOA SORTE !", VRAM 0x300+, Palette 2 green)
+# =============================================================================
+def build_stage_start(rom: bytes, tsv: dict) -> tuple[bytes, bytes]:
+    """Build expanded raw 4bpp green stencil tileset (DMA to VRAM 0x300) and
+    raw 40x32 word tilemap for Stage Start ('FASE X INÍCIO' / 'BOA SORTE !').
+    Preserves original tiles 0x00..0x89 so all 7 stage digits (0x0196DA) remain exact."""
+    orig_tiles = bytearray(rom[0x08C8C0 : 0x08C8C0 + 0x8A * 32])
+    green_colors = (15, 14, 12, 11)  # Palette 2: F=white hi, E=bright green, C=mid green, B=dark green
+
+    extra = bytearray()
+    next_tid = 0x8A
+
+    fase_tiles, fase_cnt = render_stencil_16x16(
+        tsv['STGSTART_01']['translation_ptbr'], 8, align='right', colors=green_colors
+    )
+    fase_base = next_tid
+    extra.extend(fase_tiles)
+    next_tid += fase_cnt
+
+    inicio_tiles, inicio_cnt = render_stencil_16x16(
+        tsv['STGSTART_02']['translation_ptbr'], 12, align='left', colors=green_colors
+    )
+    inicio_base = next_tid
+    extra.extend(inicio_tiles)
+    next_tid += inicio_cnt
+
+    luck_tiles, luck_cnt = render_stencil_16x16(
+        tsv['STGSTART_03']['translation_ptbr'], 20, align='center', colors=green_colors
+    )
+    luck_base = next_tid
+    extra.extend(luck_tiles)
+    next_tid += luck_cnt
+
+    all_tiles = bytes(orig_tiles + extra)
+    assert next_tid <= 0x200, f"Stage Start tiles overflow: {next_tid}"
+
+    # Build raw 40x32 word tilemap (2560 bytes), initialized to blank tile 0x0300
+    # ($C850 adds base_add=0xC000 -> Palette 2 + Priority 1)
+    words = [0x0300] * (40 * 32)
+
+    def place_banner(x0: int, y0: int, base_tid: int, width_tiles: int):
+        for ty in range(2):
+            for tx in range(width_tiles):
+                words[(y0 + ty) * 40 + (x0 + tx)] = 0x0300 + base_tid + ty * width_tiles + tx
+
+    # Row 8..9: FASE (x=9..16), space (x=17), stage digit (x=18..19 via $FF1864), space (x=20), INÍCIO (x=21..32)
+    place_banner(9, 8, fase_base, 8)
+    place_banner(21, 8, inicio_base, 12)
+    # Row 12..13: BOA SORTE ! (x=10..29, centered on 40-col screen)
+    place_banner(10, 12, luck_base, 20)
+
+    tilemap_bytes = b''.join(struct.pack('>H', w) for w in words)
+    return all_tiles, tilemap_bytes
 
 
 # =============================================================================

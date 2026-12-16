@@ -22,6 +22,8 @@ from graphics_builder import (
     build_warning_graphic,
     build_continue_gameover,
     build_title_vwf,
+    build_copyright_screen,
+    build_stage_start,
     build_options_vwf,
     make_opt_esc,
     build_intro_screens,
@@ -216,19 +218,68 @@ def render_previews(orig_rom: bytes, patched_rom: bytearray, tsv: dict, addrs: d
     bp_w, _, _ = decompress_tilemap(bytes(patched_rom), bp_map_src)
     im_bp = render_tilemap_img(bp_w, 32, 28, bp_vram)
 
-    # 4. Title Screen text mockup (showing Aperte Start, Iniciar, Opções, Traduções: TheNobre)
+    # 4. Title Screen text mockup (verifying patched sprite tables $02649E/$0264AA + credit at Y=26)
     title_raw = bytes(patched_rom[addrs['title_tiles'] : addrs['title_tiles'] + addrs['title_tiles_cnt'] * 32])
     title_vram = mk_vram((0x500, title_raw))
     tw = [0] * (32 * 28)
     for i in range(addrs['title_push_len']):
-        tw[18 * 32 + 10 + i] = 0x500 + addrs['title_push_off'] + i
-    for i in range(addrs['title_start_len']):
-        tw[20 * 32 + 13 + i] = 0x500 + addrs['title_start_off'] + i
-    for i in range(addrs['title_opt_len']):
-        tw[21 * 32 + 13 + i] = 0x500 + addrs['title_opt_off'] + i
+        tw[16 * 32 + 10 + i] = 0x500 + addrs['title_push_off'] + i
+    # Decode actual patched sprite words at $02649E (Iniciar) and $0264AA (Opções) with +2 as in $02646E
+    for idx_row, tbl_off in ((18, 0x02649E), (19, 0x0264AA)):
+        p = tbl_off
+        col = 13
+        while True:
+            w = struct.unpack('>H', patched_rom[p : p + 2])[0]
+            p += 2
+            if w == 0xFFFF:
+                break
+            tw[idx_row * 32 + col] = (w + 2) & 0x7FF
+            col += 1
     for i in range(addrs['title_cred_len']):
-        tw[24 * 32 + 8 + i] = 0x500 + addrs['title_cred_off'] + i
+        tw[26 * 32 + 8 + i] = 0x500 + addrs['title_cred_off'] + i
     im_title = render_tilemap_img(tw, 32, 28, title_vram)
+
+    # 4b. Simulate Boot Copyright Screen directly from patched ROM records & tiles!
+    copy_raw = bytes(patched_rom[addrs['copy_tiles'] : addrs['copy_tiles'] + addrs['copy_tiles_cnt'] * 32])
+    copy_vram = mk_vram((0x390, copy_raw))
+    copy_w = [0] * (32 * 28)
+    p = addrs['copy_records']
+    while True:
+        cx = struct.unpack('>H', patched_rom[p : p + 2])[0]
+        if cx == 0xFFFF:
+            break
+        cy, ccnt = struct.unpack('>HH', patched_rom[p + 2 : p + 6])
+        p += 6
+        for i in range(ccnt):
+            w = struct.unpack('>H', patched_rom[p : p + 2])[0]
+            p += 2
+            tid = (w + 2) & 0x7FF
+            if 0 <= cx + i < 32 and 0 <= cy < 28:
+                copy_w[cy * 32 + cx + i] = tid
+    PAL_COPY = list(PAL)
+    PAL_COPY[0] = (72, 72, 32)  # olive copyright screen background
+    im_copy = render_tilemap_img(copy_w, 32, 28, copy_vram, pal=PAL_COPY)
+
+    # 4c. Simulate Stage Start ("FASE 1 INÍCIO / BOA SORTE !") from patched ROM with real Palette 2 green!
+    ss_cnt = struct.unpack('>H', patched_rom[0x0182B6:0x0182B8])[0]
+    ss_src = struct.unpack('>I', patched_rom[0x0182BA:0x0182BE])[0]
+    ss_vram = mk_vram((0x300, bytes(patched_rom[ss_src : ss_src + ss_cnt * 32])))
+    ss_map_ptr = struct.unpack('>I', patched_rom[0x018290:0x018294])[0]
+    ss_w = [struct.unpack('>H', patched_rom[ss_map_ptr + k * 2 : ss_map_ptr + k * 2 + 2])[0] for k in range(40 * 28)]
+    # Overlay dynamic Stage 1 digit at the exact patched RAM target ($017FB4)
+    dig_ram = struct.unpack('>I', patched_rom[0x017FB4:0x017FB8])[0]
+    dig_off = dig_ram - 0x00FF1040
+    dig_y, dig_x = dig_off // 0x100, (dig_off % 0x100) // 2
+    d_words = struct.unpack('>4H', patched_rom[0x0196DA:0x0196E2])
+    ss_w[dig_y * 40 + dig_x] = (d_words[0] + 0x300) & 0xFFFF
+    ss_w[dig_y * 40 + dig_x + 1] = (d_words[1] + 0x300) & 0xFFFF
+    ss_w[(dig_y + 1) * 40 + dig_x] = (d_words[2] + 0x300) & 0xFFFF
+    ss_w[(dig_y + 1) * 40 + dig_x + 1] = (d_words[3] + 0x300) & 0xFFFF
+    # Convert Mega Drive CRAM Palette 2 (0x0184D0 + 64) to RGB
+    md_pal2 = struct.unpack('>16H', orig_rom[0x0184D0 + 64 : 0x0184D0 + 96])
+    PAL_STG = [(((c >> 1) & 7) * 36, ((c >> 5) & 7) * 36, ((c >> 9) & 7) * 36) for c in md_pal2]
+    PAL_STG[0] = (96, 72, 80)  # muted sky bg for contrast
+    im_stgstart = render_tilemap_img(ss_w, 40, 28, ss_vram, pal=PAL_STG)
 
     # 5. Simulate Options Menu from actual patched ROM bytes!
     t_95284, _ = decompress_tiles(orig_rom, 0x095284, 0x200)
@@ -383,6 +434,8 @@ def render_previews(orig_rom: bytes, patched_rom: bytearray, tsv: dict, addrs: d
 
     make_sheet([
         ("Title VWF + Credit", im_title),
+        ("Copyright Screen VWF", im_copy),
+        ("Stage Start (Green Stencil)", im_stgstart),
         ("Options Menu VWF", im_opt),
         ("Briefings Runtime VWF", im_brief),
         ("Vehicle Select VWF", im_veh),
@@ -393,8 +446,15 @@ def render_previews(orig_rom: bytes, patched_rom: bytearray, tsv: dict, addrs: d
         ("PAUSA & ALERTA!", ov),
     ], 'work/preview/sheet1_menus_ui.png', cols=3)
 
+    # Also save dedicated 2x preview of the 3 v2 fixes for crisp inspection!
+    make_sheet([
+        ("Title Menu + Credit (Y=26)", im_title.resize((im_title.width * 2, im_title.height * 2), Image.NEAREST)),
+        ("Copyright Screen PT-BR", im_copy.resize((im_copy.width * 2, im_copy.height * 2), Image.NEAREST)),
+        ("Stage 1 Start / Boa Sorte!", im_stgstart.resize((im_stgstart.width * 2, im_stgstart.height * 2), Image.NEAREST)),
+    ], 'work/preview/v2_ajustes_preview.png', cols=2)
+
     make_sheet(intro_imgs + cred_imgs, 'work/preview/sheet2_intro_credits.png', cols=4)
-    print("Saved verification previews: work/preview/sheet1_menus_ui.png & sheet2_intro_credits.png")
+    print("Saved verification previews: work/preview/sheet1_menus_ui.png, sheet2_intro_credits.png & v2_ajustes_preview.png")
 
 
 def main():
@@ -422,10 +482,38 @@ def main():
     for i, ptr in enumerate(brief_ptrs):
         rom[0x029ECE + i * 4 : 0x029ED2 + i * 4] = struct.pack('>I', ptr)
 
-    # 3. Title Screen VWF tiles
+    # 3. Title Screen VWF tiles & in-place sprite tables ($02649E START -> Iniciar, $0264AA OPTION -> Opções)
     title_tiles, title_meta = build_title_vwf(tsv)
     addrs['title_tiles'] = alloc.alloc(title_tiles, align=4)
     addrs.update(title_meta)
+
+    orig_start_spr = struct.unpack('>6H', orig_rom[0x02649E:0x0264AA])
+    assert orig_start_spr == (0xE0D2, 0xE0D3, 0xE0C0, 0xE0D1, 0xE0D3, 0xFFFF), f"Unexpected START table: {orig_start_spr}"
+    new_start_spr = [0xE500 + title_meta['title_start_off'] - 2 + i for i in range(5)] + [0xFFFF]
+    rom[0x02649E:0x0264AA] = struct.pack('>6H', *new_start_spr)
+
+    orig_opt_spr = struct.unpack('>7H', orig_rom[0x0264AA:0x0264B8])
+    assert orig_opt_spr == (0xE0CE, 0xE0CF, 0xE0D3, 0xE0C8, 0xE0CE, 0xE0CD, 0xFFFF), f"Unexpected OPTION table: {orig_opt_spr}"
+    new_opt_spr = [0xE500 + title_meta['title_opt_off'] - 2 + i for i in range(6)] + [0xFFFF]
+    rom[0x0264AA:0x0264B8] = struct.pack('>7H', *new_opt_spr)
+
+    # 3b. Boot Copyright Screen VWF tiles & $026BA8 record list
+    copy_tiles, copy_records = build_copyright_screen(tsv)
+    addrs['copy_tiles'] = alloc.alloc(copy_tiles, align=4)
+    addrs['copy_tiles_cnt'] = len(copy_tiles) // 32
+    addrs['copy_records'] = alloc.alloc(copy_records, align=2)
+
+    # 3c. Stage Start Overlay ("FASE X INÍCIO / BOA SORTE !", DMA-safe!)
+    stgstart_tiles, stgstart_map = build_stage_start(orig_rom, tsv)
+    p_stgstart_tiles = alloc.alloc(stgstart_tiles, align=4, dma_safe=True)
+    p_stgstart_map = alloc.alloc(stgstart_map, align=2)
+    assert struct.unpack('>HHI', orig_rom[0x0182B6:0x0182BE]) == (0x008A, 0x0300, 0x0008C8C0), "Unexpected Stage Start DMA entry 4!"
+    rom[0x0182B6:0x0182B8] = struct.pack('>H', len(stgstart_tiles) // 32)
+    rom[0x0182BA:0x0182BE] = struct.pack('>I', p_stgstart_tiles)
+    assert struct.unpack('>I', orig_rom[0x018290:0x018294])[0] == 0x0006B69E, "Unexpected Stage Start map ptr!"
+    rom[0x018290:0x018294] = struct.pack('>I', p_stgstart_map)
+    assert struct.unpack('>I', orig_rom[0x017FB4:0x017FB8])[0] == 0x00FF1866, "Unexpected Stage Start digit RAM ptr!"
+    rom[0x017FB4:0x017FB8] = struct.pack('>I', 0x00FF1864)  # row 8, col 18..19 between FASE and INÍCIO
 
     # 4. Options Menu VWF tiles & in-place escaped strings
     opt_tiles, opt_entries = build_options_vwf(tsv)
@@ -549,14 +637,17 @@ def main():
     assert orig_rom[0x026E4C:0x026E52] == b'\x4E\xB9\x00\x00\x25\x22'
     patch_jsr(0x026E4C, labels['hook_title_vram_load'])
 
-    # Title logo + persistent credit ($02660E: bsr.w $2aab6; rts = 6 bytes)
-    assert orig_rom[0x02660E:0x026614] == b'\x61\x00\x44\xA6\x4E\x75'
-    patch_jmp(0x02660E, labels['hook_title_logo_credit'])
+    # Title persistent credit ($0267A2: bsr.w $2aa58; rts = 6 bytes, called in BOTH title paths!)
+    assert orig_rom[0x0267A2:0x0267A8] == b'\x61\x00\x42\xB4\x4E\x75'
+    patch_jmp(0x0267A2, labels['hook_title_credit'])
 
-    # Title PUSH START / Blink eraser / START-OPTION
+    # Title PUSH START / Blink eraser
     patch_jmp(0x026636, labels['hook_title_push_start'])
     patch_jmp(0x02664E, labels['hook_title_erase_push'])
-    patch_jmp(0x02666E, labels['hook_title_start_option'])
+
+    # Boot Copyright Screen ($026BA8: lea.l $2713c.l, a0 = 6 bytes)
+    assert orig_rom[0x026BA8:0x026BAE] == b'\x41\xF9\x00\x02\x71\x3C'
+    patch_jmp(0x026BA8, labels['hook_copyright_screen'])
 
     # USA Intro loader ($027CC0)
     patch_jmp(0x027CC0, labels['hook_intro_load'])
@@ -595,7 +686,7 @@ def main():
 
     # 15. Verify Capstone disassembly at every patched hook site!
     md = Cs(CS_ARCH_M68K, CS_MODE_M68K_000)
-    for h_addr in (0x02458A, 0x024A9A, 0x026E4C, 0x02660E, 0x026636, 0x02664E, 0x02666E,
+    for h_addr in (0x02458A, 0x024A9A, 0x026E4C, 0x0267A2, 0x026636, 0x02664E, 0x026BA8,
                    0x027CC0, 0x0292B6, 0x029530, 0x0293EE, 0x02C49A, 0x02BC6C, 0x025774, 0x02CC0C):
         insns = list(md.disasm(bytes(rom[h_addr : h_addr + 6]), h_addr))
         assert len(insns) == 1 and insns[0].mnemonic in ('jsr', 'jmp'), f"Bad hook at 0x{h_addr:06X}"
